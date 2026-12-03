@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Catálogo — CHRISTORE Tecnología y Accesorios</title>
+    <meta
+      name="description"
+      content="Catálogo completo de CHRISTORE: audífonos, power banks, cargadores rápidos, bolsos antirrobo y accesorios al mayor y detal."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./src/index.css" />
+  </head>
+  <body>
+    <!-- Franja informativa superior -->
+    <div id="promo-bar" class="promo-bar">
+      <p class="promo-text">
+        Ventas al mayor y detal · Tecnología y accesorios con pedido directo por WhatsApp
+      </p>
+      <button
+        id="close-promo"
+        type="button"
+        class="promo-close"
+        aria-label="Cerrar aviso"
+      >
+        ×
+      </button>
+    </div>
+
+    <!-- Barra de navegación principal (3 zonas) -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="./index.html" class="brand-logo" aria-label="CHRISTORE Inicio">
+          CHRI<span>STORE</span>
+        </a>
+
+        <nav class="main-nav" aria-label="Categorías del catálogo">
+          <a href="./index.html">Inicio</a>
+          <a href="#catalogo" data-nav-cat="audifonos">Audífonos</a>
+          <a href="#catalogo" data-nav-cat="carga">Carga y Energía</a>
+          <a href="#catalogo" data-nav-cat="bolsos">Bolsos Tech</a>
+          <a href="#catalogo" data-nav-cat="accesorios">Accesorios</a>
+        </nav>
+
+        <div class="header-actions">
+          <button id="open-cart-btn" type="button" class="btn-cart">
+            <span>Carrito</span>
+            <span id="cart-count" class="cart-badge">0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Sección Catálogo completo -->
+      <section id="catalogo" class="catalog-section">
+        <div class="container">
+          <div class="catalog-header">
+            <div>
+              <a href="./index.html" class="back-link">← Volver al inicio</a>
+              <p class="eyebrow">Catálogo CHRISTORE</p>
+              <h1 class="section-title">Todos nuestros productos</h1>
+            </div>
+          </div>
+
+          <!-- Barra de filtros y búsqueda -->
+          <div class="catalog-toolbar">
+            <div class="category-tabs" role="tablist" aria-label="Filtrar por categoría">
+              <button type="button" class="cat-tab active" data-category="todos">
+                Todos
+              </button>
+              <button type="button" class="cat-tab" data-category="audifonos">
+                Audífonos
+              </button>
+              <button type="button" class="cat-tab" data-category="carga">
+                Carga y Energía
+              </button>
+              <button type="button" class="cat-tab" data-category="bolsos">
+                Bolsos Tech
+              </button>
+              <button type="button" class="cat-tab" data-category="accesorios">
+                Accesorios
+              </button>
+            </div>
+
+            <div class="search-box">
+              <input
+                id="search-input"
+                type="search"
+                placeholder="Buscar audífonos, power bank, bolso..."
+                aria-label="Buscar producto"
+              />
+            </div>
+          </div>
+
+          <!-- Estado vacío si no hay resultados -->
+          <div id="empty-state" class="empty-state hidden">
+            <p class="empty-title">No encontramos productos con ese filtro</p>
+            <p class="empty-desc">
+              Prueba otra palabra o muestra todo el catálogo.
+            </p>
+            <button id="reset-filters-btn" type="button" class="btn-dark">
+              Ver todo el catálogo
+            </button>
+          </div>
+
+          <!-- Grilla dinámica: todos los productos se cargan desde src/productos.js -->
+          <div id="product-grid" class="product-grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Pie de página -->
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-brand-col">
+          <span class="footer-logo">CHRI<span>STORE</span></span>
+          <p class="footer-desc">
+            Christore lo hace realidad. Venta al mayor y detal de tecnología y
+            accesorios con atención directa vía WhatsApp.
+          </p>
+        </div>
+
+        <div>
+          <p class="footer-heading">Categorías</p>
+          <ul class="footer-links">
+            <li><a href="#catalogo" data-nav-cat="audifonos">Audífonos</a></li>
+            <li><a href="#catalogo" data-nav-cat="carga">Carga y Energía</a></li>
+            <li><a href="#catalogo" data-nav-cat="bolsos">Bolsos Tech</a></li>
+            <li><a href="#catalogo" data-nav-cat="accesorios">Accesorios</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="footer-heading">Atención WhatsApp</p>
+          <ul class="footer-links">
+            <li>+58 412-355-6314</li>
+            <li>Ventas al mayor y detal</li>
+            <li>Envíos nacionales</li>
+            <li>Sin pago inmediato en línea</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="container footer-bottom">
+        <p>© 2026 CHRISTORE. Todos los derechos reservados.</p>
+        <p>Precios en USD sujetos a confirmación por WhatsApp.</p>
+      </div>
+    </footer>
+
+    <!-- Modal de detalle rápido de producto -->
+    <div id="product-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-panel">
+        <button id="close-modal-btn" type="button" class="modal-close" aria-label="Cerrar detalle">
+          ×
+        </button>
+        <div class="modal-grid">
+          <div id="modal-media" class="modal-media"></div>
+          <div class="modal-body">
+            <div>
+              <p id="modal-meta" class="product-meta"></p>
+              <h2 id="modal-title" class="modal-title"></h2>
+              <p id="modal-desc" class="modal-desc"></p>
+              <p id="modal-price" class="modal-price"></p>
+              <p class="modal-subnote">
+                Sin pago inmediato · Confirmas disponibilidad por WhatsApp
+              </p>
+
+              <div class="variant-section">
+                <p class="variant-label">Modalidad o presentación</p>
+                <div id="modal-variants" class="variant-list"></div>
+              </div>
+            </div>
+
+            <button id="modal-add-btn" type="button" class="btn-primary btn-full">
+              Agregar al carrito
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel lateral del carrito con envío directo a WhatsApp -->
+    <div id="cart-backdrop" class="drawer-backdrop hidden" role="dialog" aria-modal="true" aria-label="Carrito CHRISTORE">
+      <aside class="cart-drawer">
+        <div class="drawer-header">
+          <h2 id="drawer-title" class="drawer-title">Tu Carrito (0)</h2>
+          <button id="close-cart-btn" type="button" class="drawer-close" aria-label="Cerrar carrito">
+            ×
+          </button>
+        </div>
+
+        <div id="cart-empty" class="cart-empty">
+          <p class="empty-title">Tu carrito está vacío</p>
+          <p class="empty-desc">
+            Agrega productos de tecnología o accesorios para enviar tu pedido
+            por WhatsApp.
+          </p>
+        </div>
+
+        <div id="cart-content" class="cart-content hidden">
+          <div id="cart-items-list" class="cart-items-list"></div>
+
+          <div class="cart-whatsapp-box">
+            <div class="cart-totals">
+              <div class="total-row">
+                <span>Total estimado</span>
+                <strong id="cart-total-display" class="total-amount">$0</strong>
+              </div>
+              <p class="total-note">
+                No realizas ningún pago aquí. Al pulsar el botón se abrirá
+                WhatsApp con tu pedido listo para enviar.
+              </p>
+            </div>
+
+            <div class="wa-fields">
+              <input
+                id="wa-customer-name"
+                type="text"
+                placeholder="Tu nombre (opcional)"
+                aria-label="Tu nombre"
+              />
+              <div class="wa-select-row">
+                <select id="wa-order-type" aria-label="Tipo de compra">
+                  <option value="Al Detal">Al Detal</option>
+                  <option value="Al Mayor">Al Mayor</option>
+                </select>
+                <select id="wa-delivery-mode" aria-label="Modalidad de entrega">
+                  <option value="Envío nacional">Envío nacional</option>
+                  <option value="Entrega personal">Entrega personal</option>
+                </select>
+              </div>
+              <input
+                id="wa-customer-city"
+                type="text"
+                placeholder="Ciudad o nota adicional (opcional)"
+                aria-label="Ciudad o nota adicional"
+              />
+            </div>
+
+            <div class="wa-preview-wrap">
+              <p class="wa-preview-label">Vista previa del mensaje:</p>
+              <pre id="wa-message-preview" class="wa-preview"></pre>
+            </div>
+
+            <div class="wa-actions">
+              <a
+                id="wa-send-link"
+                href="https://wa.me/584123556314"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-whatsapp"
+              >
+                Enviar pedido por WhatsApp
+              </a>
+              <button id="wa-copy-btn" type="button" class="btn-secondary">
+                Copiar mensaje
+              </button>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>

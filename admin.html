@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Panel Local — CHRISTORE</title>
+    <meta
+      name="description"
+      content="Panel local sin backend para crear, editar, eliminar y descargar el archivo src/productos.js de CHRISTORE."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./src/index.css" />
+  </head>
+  <body>
+    <!-- Barra de navegación (3 zonas) -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="./index.html" class="brand-logo" aria-label="CHRISTORE Inicio">
+          CHRI<span>STORE</span>
+        </a>
+
+        <nav class="main-nav" aria-label="Navegación panel">
+          <a href="./index.html">Ver Inicio</a>
+          <a href="./catalogo.html">Ver Catálogo</a>
+          <a href="./admin.html">Panel Local</a>
+        </nav>
+
+        <div class="header-actions">
+          <button id="btn-download-js" type="button" class="btn-cart">
+            Descargar productos.js
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="admin-main">
+      <div class="container">
+        <div class="admin-header">
+          <div>
+            <p class="eyebrow">Administración local · Sin base de datos</p>
+            <h1 class="section-title">Editor de productos</h1>
+            <p class="admin-subtitle">
+              Edita tus productos aquí, descarga el nuevo
+              <code>productos.js</code> y reemplázalo en
+              <code>src/productos.js</code> antes de subir tu web.
+            </p>
+          </div>
+
+          <div class="admin-top-actions">
+            <button id="btn-new-product" type="button" class="btn-secondary">
+              + Nuevo producto
+            </button>
+            <button id="btn-reset-original" type="button" class="btn-secondary">
+              Restaurar desde productos.js
+            </button>
+          </div>
+        </div>
+
+        <div id="admin-feedback" class="admin-feedback hidden" role="status"></div>
+
+        <div class="admin-grid">
+          <!-- Columna izquierda: Lista de productos -->
+          <section class="admin-panel">
+            <div class="admin-panel-head">
+              <div>
+                <h2 class="admin-panel-title">Lista actual</h2>
+                <p id="admin-count" class="admin-count">0 productos</p>
+              </div>
+              <input
+                id="admin-search"
+                type="search"
+                placeholder="Buscar en lista..."
+                aria-label="Buscar producto en administrador"
+                class="admin-search-input"
+              />
+            </div>
+
+            <div id="admin-product-list" class="admin-list"></div>
+          </section>
+
+          <!-- Columna derecha: Formulario visual -->
+          <section class="admin-panel">
+            <h2 id="form-heading" class="admin-panel-title">Nuevo producto</h2>
+
+            <form id="product-form" class="admin-form">
+              <div class="form-row-2">
+                <label class="form-field">
+                  <span>Nombre del producto *</span>
+                  <input
+                    id="field-nombre"
+                    type="text"
+                    required
+                    placeholder="Ej. AirPods Pro 2 Inalámbricos"
+                  />
+                </label>
+
+                <label class="form-field">
+                  <span>ID único (slug)</span>
+                  <input
+                    id="field-id"
+                    type="text"
+                    placeholder="airpods-pro-2"
+                  />
+                </label>
+              </div>
+
+              <div class="form-row-3">
+                <label class="form-field">
+                  <span>Marca</span>
+                  <input
+                    id="field-marca"
+                    type="text"
+                    placeholder="Ej. Audio Pro"
+                  />
+                </label>
+
+                <label class="form-field">
+                  <span>Categoría</span>
+                  <select id="field-categoria">
+                    <option value="audifonos">Audífonos</option>
+                    <option value="carga">Carga y Energía</option>
+                    <option value="bolsos">Bolsos Tech</option>
+                    <option value="accesorios">Accesorios</option>
+                  </select>
+                </label>
+
+                <label class="form-field">
+                  <span>Precio USD ($) *</span>
+                  <input
+                    id="field-precio"
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    required
+                    placeholder="25"
+                  />
+                </label>
+              </div>
+
+              <div class="form-row-2">
+                <label class="form-field">
+                  <span>Ruta de la imagen</span>
+                  <input
+                    id="field-imagen"
+                    type="text"
+                    placeholder="./imagenes/airpods.jpg"
+                  />
+                </label>
+
+                <label class="form-field">
+                  <span>O seleccionar foto local para vista previa</span>
+                  <input
+                    id="field-imagen-file"
+                    type="file"
+                    accept="image/*"
+                  />
+                </label>
+              </div>
+
+              <div id="admin-img-preview" class="admin-img-preview hidden">
+                <img id="admin-img-el" src="" alt="Vista previa del producto" />
+              </div>
+
+              <label class="form-field">
+                <span>Nota corta (subtítulo de tarjeta)</span>
+                <input
+                  id="field-nota"
+                  type="text"
+                  placeholder="Ej. Estuche magnético · Mayor y detal"
+                />
+              </label>
+
+              <label class="form-field">
+                <span>Descripción completa (modal de detalle)</span>
+                <textarea
+                  id="field-descripcion"
+                  rows="3"
+                  placeholder="Detalles técnicos y beneficios del producto..."
+                ></textarea>
+              </label>
+
+              <div class="form-row-2">
+                <label class="form-field">
+                  <span>Variantes (separadas por coma)</span>
+                  <input
+                    id="field-variantes"
+                    type="text"
+                    placeholder="Detal (1 unidad), Mayor (pack desde 6 uds.)"
+                  />
+                </label>
+
+                <label class="form-field">
+                  <span>Variante por defecto</span>
+                  <input
+                    id="field-variante-default"
+                    type="text"
+                    placeholder="Detal (1 unidad)"
+                  />
+                </label>
+              </div>
+
+              <label class="form-checkbox">
+                <input id="field-destacado" type="checkbox" />
+                <span>Mostrar en "Productos destacados" de la página de inicio</span>
+              </label>
+
+              <div class="form-actions">
+                <button id="form-submit-btn" type="submit" class="btn-primary">
+                  Agregar producto
+                </button>
+                <button
+                  id="form-cancel-btn"
+                  type="button"
+                  class="btn-secondary hidden"
+                >
+                  Cancelar edición
+                </button>
+              </div>
+            </form>
+
+            <div class="admin-export-bar">
+              <div>
+                <p class="export-title">Paso final para actualizar tu tienda</p>
+                <p class="export-desc">
+                  Descarga el archivo y guárdalo dentro de
+                  <code>src/productos.js</code>.
+                </p>
+              </div>
+              <div class="export-buttons">
+                <button id="btn-download-js-2" type="button" class="btn-primary">
+                  Descargar productos.js
+                </button>
+                <button id="btn-copy-js" type="button" class="btn-secondary">
+                  Copiar código
+                </button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <script type="module" src="./src/admin.js"></script>
+  </body>
+</html>
