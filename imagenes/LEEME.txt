@@ -1,0 +1,2 @@
+Coloca aquí las fotos reales de tus productos (por ejemplo: airpods.jpg, powerbank.jpg, bolso-azul.jpg).
+Luego en catalogo.html enlázalas como: <img src="/imagenes/airpods.jpg" alt="AirPods Pro 2">
